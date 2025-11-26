@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Parcial 3 - Backend y Frontend</title>
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <!-- Iconos Bootstrap -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#inicio">
+        <i class="bi bi-code-slash me-2"></i>Parcial 3 
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#npm">NPM & Node.js</a></li>
+          <li class="nav-item"><a class="nav-link" href="#servidores">Servidores Web</a></li>
+          <li class="nav-item"><a class="nav-link" href="#apis">APIs & Fetch</a></li>
+          <li class="nav-item"><a class="nav-link" href="#js">JavaScript</a></li>
+          <li class="nav-item"><a class="nav-link" href="#demo">Demo App</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO + CARRUSEL -->
+  <section id="inicio" class="hero-section py-5">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-md-6">
+          <h1 class="fw-bold mb-3">Backend + Frontend con Node.js</h1>
+          <p class="lead">
+            Proyecto del Parcial 3 donde se integra un servidor en Node.js con un
+            frontend, consumiendo una API propia mediante Fetch.
+          </p>
+          <div class="d-flex gap-3 flex-wrap">
+            <button class="btn btn-primary btn-lg" onclick="probarBackend()">
+              <i class="bi bi-link-45deg me-1"></i>Probar conexión Backend
+            </button>
+            <button class="btn btn-outline-light btn-lg" onclick="mostrarInfo()">
+              <i class="bi bi-info-circle me-1"></i>¿Qué hace este proyecto?
+            </button>
+          </div>
+
+          <div id="respuesta" class="alert alert-info mt-3 d-none small"></div>
+        </div>
+
+        <div class="col-md-6">
+          <div id="mainCarousel" class="carousel slide shadow-lg rounded-4 overflow-hidden" data-bs-ride="carousel">
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <img src="https://kautilyam.com/wp-content/uploads/2025/03/backend-banner.jpg" class="d-block w-100" alt="Desarrollo web">
+              </div>
+              <div class="carousel-item">
+                <img src="https://codigoonclick.com/wp-content/uploads/2017/11/editores-codigo-javascript.jpg" class="d-block w-100" alt="Código JavaScript">
+              </div>
+              <div class="carousel-item">
+                <img src="https://thumbs.dreamstime.com/b/grupo-de-trabajo-preparando-la-presentaci%C3%B3n-en-sitios-web-que-trabajan-un-192606618.jpg" class="d-block w-100" alt="Trabajo en equipo">
+              </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="py-5 bg-light border-top border-bottom">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <h2 class="mb-3"><i class="bi bi-play-circle me-2"></i>Video</h2>
+          <p>
+            Este video explica de manera clara la diferencia entre <strong>Frontend</strong> y 
+            <strong>Backend</strong>, los dos componentes principales del desarrollo web. 
+            Presenta cómo se conectan, qué tecnologías usa cada uno y por qué es importante 
+            integrarlos en un proyecto como este.
+          </p>
+          <ul>
+            <li>Frontend: parte visual hecha con HTML, CSS, JavaScript y Bootstrap.</li>
+            <li>Backend: lógica del servidor usando Node.js y Express.</li>
+            <li>API: comunicación entre frontend y backend mediante JSON y Fetch API.</li>
+          </ul>
+        </div>
+        <div class="col-lg-6 text-center">
+          <!-- Usar iframe para YouTube -->
+          <div class="ratio ratio-16x9 video-demo shadow rounded-4">
+            <iframe 
+              src="https://www.youtube.com/embed/50RbVujPPGs" 
+              title="¿Qué es BACKEND y FRONTEND?"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN NPM Y NODE -->
+  <section id="npm" class="py-5">
+    <div class="container">
+      <h2 class="section-title mb-4">1. NPM con Node.js</h2>
+
+      <!-- Tarjeta 1 -->
+      <div class="info-card row g-4 align-items-center mb-4">
+        <div class="col-md-4">
+          <img src="https://www.panayiotisgeorgiou.net/wp-content/uploads/2017/02/nodejs-NPM.jpg"
+               class="img-fluid rounded-4 shadow-sm"
+               alt="NPM y paquetes">
+        </div>
+        <div class="col-md-8">
+          <h4><i class="bi bi-box-seam me-2"></i>¿Qué es NPM?</h4>
+          <p>
+            <strong>NPM (Node Package Manager)</strong> es el gestor de paquetes de Node.js.
+            Permite instalar librerías como <code>express</code> y <code>cors</code> para crear
+            servidores web, manejar rutas y trabajar con APIs.
+          </p>
+          <p class="small">
+            Ejemplo: <code>npm init -y</code> crea el <code>package.json</code> y
+            <code>npm install express cors</code> instala las dependencias del backend.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tarjeta 2 -->
+      <div class="info-card row g-4 align-items-center mb-4">
+        <div class="col-md-8">
+          <h4><i class="bi bi-tools me-2"></i>Configuración de un entorno de desarrollo</h4>
+          <p>
+            Un entorno básico incluye:
+          </p>
+          <ul>
+            <li>Instalar Node.js y un editor (por ejemplo VS Code).</li>
+            <li>Crear las carpetas <code>backend/</code> y <code>frontend/</code>.</li>
+            <li>Configurar <code>package.json</code> y el archivo <code>server.js</code>.</li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <img src="https://code.visualstudio.com/assets/docs/languages/javascript/overview.png"
+               class="img-fluid rounded-4 shadow-sm"
+               alt="Entorno de desarrollo">
+        </div>
+      </div>
+
+      <!-- Tarjeta 3 -->
+      <div class="info-card row g-4 align-items-center">
+        <div class="col-md-4">
+          <img src="https://i.ytimg.com/vi/eQ6q4NF2CBs/maxresdefault.jpg"
+               class="img-fluid rounded-4 shadow-sm"
+               alt="Conexión frontend backend">
+        </div>
+        <div class="col-md-8">
+          <h4><i class="bi bi-arrow-left-right me-2"></i>Conexión entre frontend y backend</h4>
+          <p>
+            El <strong>backend</strong> expone rutas como <code>/api/mensaje</code> y el
+            <strong>frontend</strong> hace peticiones con Fetch para obtener la información.
+            De esta forma se integran las dos partes de la aplicación web.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN SERVIDORES WEB -->
+  <section id="servidores" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="section-title mb-4">2. Servidores Web</h2>
+
+      <div class="info-card row g-4 align-items-center mb-4">
+        <div class="col-md-8">
+          <h4><i class="bi bi-hdd-network me-2"></i>¿Qué es un servidor web?</h4>
+          <p>
+            Es una aplicación que escucha peticiones HTTP y responde con recursos:
+            páginas HTML, JSON, imágenes, etc. En este proyecto, el servidor es
+            Node.js con Express.
+          </p>
+          <p class="small">
+            Ejemplo de configuración básica:
+          </p>
+<pre><code>const express = require("express");
+const app = express();
+app.get("/api/mensaje", (req, res) =&gt; {
+  res.json({ msg: "Hola desde el servidor" });
+});</code></pre>
+        </div>
+        <div class="col-md-4">
+          <img src="https://kit8.net/wp-content/uploads/2020/12/server%402x-1.png"
+               class="img-fluid rounded-4 shadow-sm"
+               alt="Servidor">
+        </div>
+      </div>
+
+      <div class="info-card row g-4 align-items-center">
+        <div class="col-md-4">
+          <img src="https://www.altexsoft.com/media/2021/03/rest_api_works.png"
+               class="img-fluid rounded-4 shadow-sm"
+               alt="Rutas y peticiones">
+        </div>
+        <div class="col-md-8">
+          <h4><i class="bi bi-diagram-3 me-2"></i>Manejo de rutas, peticiones y respuestas</h4>
+          <p>
+            Las rutas definen <strong>qué recurso</strong> se devuelve para cada URL.
+            Las peticiones pueden ser <code>GET</code>, <code>POST</code>, etc. y la respuesta
+            puede ser un JSON o una página.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN APIS Y FETCH -->
+  <section id="apis" class="py-5">
+    <div class="container">
+      <h2 class="section-title mb-4">3. Consumo de APIs y Fetch API</h2>
+
+      <!-- HTML + API REST -->
+      <p class="mb-4">
+        <strong>HTML (HyperText Markup Language)</strong> es el lenguaje que define la estructura
+        de una página web: títulos, párrafos, imágenes, botones, formularios, etc. Sobre esa
+        estructura se agrega <strong>JavaScript</strong> para darle interactividad y consumir
+        servicios desde el backend.
+      </p>
+      <div class="info-card row g-4 align-items-center mb-4">
+        <div class="col-md-4">
+          <img src="https://cdn-icons-png.flaticon.com/512/1216/1216733.png"
+               class="img-fluid rounded-4 shadow-sm"
+               alt="HTML y API REST">
+        </div>
+        <div class="col-md-8">
+          <h4><i class="bi bi-globe me-2"></i>HTML y API REST con JavaScript</h4>
+          <p>
+            Una <strong>API REST</strong> es un conjunto de rutas en el backend que siguen
+            el protocolo HTTP (GET, POST, PUT, DELETE) y normalmente envían datos en formato
+            JSON. Desde una página HTML, el código JavaScript puede llamar a estas rutas
+            usando Fetch para mostrar la información dentro de la interfaz.
+          </p>
+        </div>
+      </div>
+
+      <div class="info-card row g-4 align-items-center mb-4">
+        <div class="col-md-4">
+          <img src="https://dossetenta.com/wp-content/uploads/2024/03/R6qFq3n.png"
+               class="img-fluid rounded-4 shadow-sm"
+               alt="API REST">
+        </div>
+        <div class="col-md-8">
+          <h4><i class="bi bi-plug me-2"></i>¿Para qué consumir APIs?</h4>
+          <p>
+            Las APIs permiten conectar aplicaciones: podemos pedir datos a un servidor
+            y mostrarlos en la interfaz. Una API REST usa rutas HTTP y JSON para
+            intercambiar información.
+          </p>
+        </div>
+      </div>
+
+      <div class="info-card row g-4 align-items-center mb-4">
+        <div class="col-md-8">
+          <h4><i class="bi bi-cloud-arrow-down me-2"></i>Fetch API con JavaScript</h4>
+          <p>
+            <code>fetch()</code> se utiliza en el navegador para hacer peticiones a
+            un servidor. Retorna una promesa que se procesa con <code>then()</code>.
+          </p>
+<pre><code>fetch("/api/mensaje")
+  .then(res =&gt; res.json())
+  .then(data =&gt; console.log(data));</code></pre>
+        </div>
+        <div class="col-md-4">
+          <img src="https://i0.wp.com/basescripts.com/wp-content/uploads/2023/06/image-2.png?fit=591%2C374&ssl=1"
+               class="img-fluid rounded-4 shadow-sm"
+               alt="Fetch API">
+        </div>
+      </div>
+
+      <div class="info-card row g-4 align-items-center">
+        <div class="col-md-4">
+          <img src="https://cdn-icons-png.flaticon.com/512/136/136525.png"
+               class="img-fluid rounded-4 shadow-sm"
+               alt="Datos JSON">
+        </div>
+        <div class="col-md-8">
+          <h4><i class="bi bi-braces-asterisk me-2"></i>Manejo de datos en JSON</h4>
+          <p>
+            JSON representa datos como objetos y arreglos. Es el formato más usado para
+            enviar información entre el backend y el frontend.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN JAVASCRIPT -->
+  <section id="js" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="section-title mb-4">4. Programación en JavaScript</h2>
+
+      <!-- Intro programación JS -->
+      <div class="info-card row g-4 align-items-center mb-4">
+        <div class="col-md-4">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png"
+               class="img-fluid rounded-4 shadow-sm"
+               alt="JavaScript">
+        </div>
+        <div class="col-md-8">
+          <h4><i class="bi bi-code-slash me-2"></i>¿Qué es la programación en JavaScript?</h4>
+          <p>
+            <strong>JavaScript</strong> es un lenguaje de programación que se ejecuta en el navegador
+            y también en el servidor (con Node.js). Permite agregar lógica a las páginas HTML:
+            validar formularios, responder a clics, consumir APIs REST, modificar el contenido en
+            tiempo real y conectar el frontend con el backend.
+          </p>
+        </div>
+      </div>
+
+      <!-- Objetos -->
+      <div class="info-card row g-4 align-items-center mb-4">
+        <div class="col-md-8">
+          <h4><i class="bi bi-diagram-2 me-2"></i>Objetos y métodos</h4>
+          <p>
+            Un objeto agrupa propiedades y funciones (métodos). También es posible
+            tener objetos dentro de otros objetos.
+          </p>
+<pre><code>const usuario = {
+  nombre: "Ana",
+  rol: "Estudiante",
+  contacto: {
+    email: "ana@test.com",
+    telefono: "123456"
+  },
+  saludar() {
+    return "Hola, soy " + this.nombre;
+  }
+};</code></pre>
+        </div>
+        <div class="col-md-4">
+          <img src="https://miro.medium.com/v2/resize:fit:4800/format:webp/1*ijayztjI9d6B2knyaSQ73Q.png"
+               class="img-fluid rounded-4 shadow-sm"
+               alt="Objetos JS">
+        </div>
+      </div>
+
+      <!-- Desestructuración -->
+      <div class="info-card row g-4 align-items-center mb-4">
+        <div class="col-md-4">
+          <img src="https://media.licdn.com/dms/image/v2/D4E12AQHxuX7V…eta&t=LtdRQUp27AVofe8A35Bo-99uc4iDmURI0pX6NRnNOC4"
+               class="img-fluid rounded-4 shadow-sm"
+               alt="Desestructuración">
+        </div>
+        <div class="col-md-8">
+          <h4><i class="bi bi-layout-sidebar-inset-reverse me-2"></i>Desestructuración</h4>
+          <p>
+            La desestructuración permite extraer valores de un objeto o un arreglo de
+            forma rápida.
+          </p>
+<pre><code>const { nombre, contacto } = usuario;
+const [a, b] = [10, 20];</code></pre>
+        </div>
+      </div>
+
+      <!-- var / let / const -->
+      <div class="info-card row g-4 align-items-center">
+        <div class="col-md-8">
+          <h4><i class="bi bi-terminal me-2"></i>var, let y const</h4>
+          <ul>
+            <li><strong>var</strong>: ámbito de función, se usaba en versiones antiguas.</li>
+            <li><strong>let</strong>: ámbito de bloque, para variables que cambian.</li>
+            <li><strong>const</strong>: ámbito de bloque, para constantes o referencias que no se reasignan.</li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <img src="https://creatronix.de/wp-content/uploads/2017/08/Bildschirmfoto-2017-08-18-um-21.42.41.png"
+               class="img-fluid rounded-4 shadow-sm"
+               alt="Variables">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO APP -->
+  <section id="demo" class="py-5">
+    <div class="container">
+      <h2 class="section-title mb-4">5. Demo de la Aplicación Web</h2>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-browser-chrome me-2"></i>Frontend (Bootstrap)</h5>
+              <p class="card-text">
+                Esta página utiliza Bootstrap para crear una interfaz responsiva con
+                navbar, tarjetas, carrusel, video y botones.
+              </p>
+              <ul>
+                <li>Diseño limpio y organizado.</li>
+                <li>Distribución en secciones por tema.</li>
+                <li>Imágenes relacionadas con cada explicación.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title"><i class="bi bi-server me-2"></i>Backend (API en Node.js)</h5>
+              <p class="card-text">
+                El backend expone una ruta <code>/api/mensaje</code> que se consume
+                desde el botón <strong>“Probar conexión Backend”</strong>.
+              </p>
+              <p class="small">
+                Cuando el servidor está encendido y el botón se presiona, el navegador
+                llama al backend con Fetch y muestra la respuesta en pantalla.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-4 bg-dark text-center text-white small">
+    Proyecto Web · Programación 3 · Backend & Frontend
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
